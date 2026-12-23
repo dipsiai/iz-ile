@@ -114,7 +114,9 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
           <div>
           <b class="basla"><span data-d="tr">Buradan başla</span><span data-d="en">Start here</span></b>
           <a class="dugme" id="indir" hidden><span data-d="tr">Windows için indir</span><span data-d="en">Download for Windows</span></a>
-          <span class="ek" id="ek" hidden><span id="surum"></span><span data-d="tr">Windows 10 ve üstü, 135 MB. “Windows kişisel bilgisayarınızı korudu” derse: Ek bilgi, Yine de çalıştır.</span><span data-d="en">Windows 10 or later, 135 MB. If you see “Windows protected your PC”: More info, Run anyway.</span></span>
+          <span class="ek" id="ek" hidden>
+            <span data-d="tr">Windows 10 ve sonrası - 135 MB<br>Program imzalı olmadığı için “Windows kişisel bilgisayarınızı korudu” uyarısı gelebilir, “Ek bilgi, Yine de çalıştır” seçeneğini seçin.</span>
+            <span data-d="en">Windows 10 or later - 135 MB<br>The program is not signed, so you may see “Windows protected your PC”. Choose “More info, Run anyway”.</span></span>
           <span class="durum" id="yakinda"><span data-d="tr">Windows sürümü yakında burada.</span><span data-d="en">The Windows version will be here soon.</span></span>
           </div>
         </div>
@@ -239,7 +241,7 @@ goster();
 fetch("surum.json", { cache: "no-cache" }).then((r) => r.json()).then((s) => {
   if (!s.surum || !String(s.indir).startsWith("https://github.com/dipsiai/iz-ile/")) return;
   const a = document.getElementById("indir");
-  a.href = s.indir; a.hidden = false; document.getElementById("ek").hidden = false; document.getElementById("surum").textContent = `İz-ile ${s.surum} · `; document.getElementById("yakinda").hidden = true; cizgi();
+  a.href = s.indir; a.hidden = false; document.getElementById("ek").hidden = false; a.title = `İz-ile ${s.surum}`; document.getElementById("yakinda").hidden = true; cizgi();
 }).catch(() => {});
 </script>
 </body>
