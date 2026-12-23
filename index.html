@@ -25,7 +25,7 @@ p { margin:0; } a { color:var(--mor); text-underline-offset:3px; }
 .kapak { position:relative; background:linear-gradient(#fff6e2, #fff); }
 .kapak::before { content:""; position:absolute; inset:0; background:url(gorsel/egriler.svg) center/cover; opacity:.24; -webkit-mask:linear-gradient(#000 55%, transparent); mask:linear-gradient(#000 55%, transparent); }
 .kapak > .ic { position:relative; }
-/* start üçgeninden 1. hedefe giden parkur çizgisi; metnin ve videonun arkasından geçer, yerini aşağıdaki cizgi() hesaplar */
+/* start üçgeninden 1. hedefe (indirme), oradan 2. hedefe giden parkur çizgisi; metnin ve videonun arkasından geçer, yerini aşağıdaki cizgi() hesaplar */
 #rota { position:absolute; left:0; top:0; width:100%; overflow:visible; pointer-events:none; fill:none; stroke:var(--mor); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
 #rota .yol { stroke-dasharray:1; animation:ciz 2.6s .5s ease-in-out backwards; }
 @keyframes ciz { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
@@ -35,13 +35,15 @@ header { display:flex; align-items:center; gap:12px; padding:18px 0; }
 .dil { display:flex; border:1.5px solid var(--murekkep); border-radius:8px; overflow:hidden; background:#fff; }
 .dil button { font:600 14px/1 Barlow, sans-serif; border:0; background:none; color:inherit; padding:10px 12px; cursor:pointer; }
 .dil button[aria-pressed=true] { background:var(--murekkep); color:#fff; }
-.giris { display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:18px 48px; align-items:end; padding:44px 0 34px; }
+.giris { display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:18px 48px; align-items:end; padding:44px 0 66px; }
 h1 { font-size:clamp(46px, 7.4vw, 92px); letter-spacing:-.012em; }
 .giris p { font-size:19px; max-width:34em; }
-.dugmeler { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center; }
+.dugmeler { display:flex; gap:16px; margin-top:22px; align-items:center; }
 .dugme { display:inline-block; font-weight:600; text-decoration:none; padding:13px 20px; border-radius:9px; background:var(--murekkep); color:#fff; }
 .dugme:hover { background:#38414b; }
 .durum { font-weight:600; color:var(--koyu-turuncu); }
+.basla { display:block; font:700 27px/1.1 "Barlow Condensed", sans-serif; }
+.dugmeler .dugme { margin-top:9px; }
 
 .sahne { border-radius:14px; overflow:hidden; background:#23331f; aspect-ratio:16/9; box-shadow:0 24px 60px -28px rgb(60 40 10 / .55); }
 .sahne video { width:100%; height:100%; display:block; object-fit:cover; }
@@ -51,11 +53,13 @@ h1 { font-size:clamp(46px, 7.4vw, 92px); letter-spacing:-.012em; }
 .temalar button[aria-pressed=true] { border-color:var(--turuncu); background:#fff0e4; }
 .not { font-size:15px; color:var(--soluk); margin-left:auto; }
 
+.hedef { width:70px; height:70px; border:3px solid var(--mor); border-radius:50%; display:grid; place-items:center; font:700 32px/1 "Barlow Condensed", sans-serif; color:var(--mor); background:#fff; }
+.ilk { flex:none; }
 /* parkur: üç adım, mor çizgiyle birbirine bağlı hedefler */
 .parkur { padding:110px 0 30px; list-style:none; margin-block:0; }
 .parkur li { position:relative; padding:0 0 84px 118px; }
 .parkur li::before { content:""; position:absolute; left:33px; top:70px; bottom:-4px; width:3px; background:var(--mor); }
-.hedef { position:absolute; left:0; top:0; width:70px; height:70px; border:3px solid var(--mor); border-radius:50%; display:grid; place-items:center; font:700 32px/1 "Barlow Condensed", sans-serif; color:var(--mor); background:#fff; }
+.parkur .hedef { position:absolute; left:0; top:0; }
 .finis { box-shadow:inset 0 0 0 7px #fff, inset 0 0 0 10px var(--mor); font-size:0; }
 .parkur h2 { font-size:clamp(32px, 4.2vw, 50px); padding-top:10px; }
 .parkur p { max-width:39em; margin-top:12px; }
@@ -78,7 +82,7 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
 
 @media (max-width:820px) {
   .giris, .bilgi .ic { grid-template-columns:minmax(0, 1fr); }
-  .giris { padding-top:22px; } .not { margin-left:0; width:100%; }
+  .giris { padding:22px 0 34px; } .dugmeler { justify-content:space-between; } .ilk { order:1; } .not { margin-left:0; width:100%; }
   .parkur { padding-top:70px; } .parkur li { padding-left:68px; padding-bottom:62px; }
   .hedef { width:48px; height:48px; font-size:23px; } .parkur li::before { left:22px; top:48px; }
   .finis { box-shadow:inset 0 0 0 5px #fff, inset 0 0 0 8px var(--mor); }
@@ -105,8 +109,12 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
         <p data-d="tr">İz-ile, saatinin kaydettiği nabız, hız ve rotayı koşu videonun üstüne işler. Oryantiring haritan varsa o da seninle birlikte döner.</p>
         <p data-d="en">İz-ile puts the heart rate, speed and route from your watch onto your running video. If you have an orienteering map, it turns with you.</p>
         <div class="dugmeler">
+          <span class="hedef ilk" aria-hidden="true">1</span>
+          <div>
+          <b class="basla"><span data-d="tr">Buradan başla</span><span data-d="en">Start here</span></b>
           <a class="dugme" id="indir" hidden><span data-d="tr">Windows için indir</span><span data-d="en">Download for Windows</span> <span id="surum"></span></a>
           <span class="durum" id="yakinda"><span data-d="tr">Windows sürümü yakında burada.</span><span data-d="en">The Windows version will be here soon.</span></span>
+          </div>
         </div>
       </div>
     </div>
@@ -123,16 +131,16 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
 <main>
   <ol class="parkur ic">
     <li>
-      <span class="hedef" aria-hidden="true">1</span>
+      <span class="hedef" aria-hidden="true">2</span>
       <h2><span data-d="tr">Dosyalarını bırak</span><span data-d="en">Drop in your files</span></h2>
       <div class="dosyalar">
         <div><h3>Video</h3><p data-d="tr">Telefon ya da aksiyon kamerası. Yatay da olur, dikey de.</p><p data-d="en">Phone or action camera, landscape or portrait.</p></div>
         <div><h3><span data-d="tr">GPX ya da FIT</span><span data-d="en">GPX or FIT</span></h3><p data-d="tr">Saatinin ya da koşu uygulamanın verdiği kayıt.</p><p data-d="en">The recording from your watch or running app.</p></div>
-        <div><h3><span data-d="tr">Harita (isteğe bağlı)</span><span data-d="en">Map (optional)</span></h3><p data-d="tr">Harita resmi ve konum bilgisi. Yoksa rotan düz zemine çizilir.</p><p data-d="en">A map image with its position data. Without one, your route is drawn on a plain background.</p></div>
+        <div><h3><span data-d="tr">Harita (isteğe bağlı)</span><span data-d="en">Map (optional)</span></h3><p data-d="tr">Livelox ya da OCAD'den aldığın KMZ. Yoksa rotan düz zemine çizilir.</p><p data-d="en">A KMZ from Livelox or OCAD. Without one, your route is drawn on a plain background.</p></div>
       </div>
     </li>
     <li>
-      <span class="hedef" aria-hidden="true">2</span>
+      <span class="hedef" aria-hidden="true">3</span>
       <h2><span data-d="tr">Görünümünü seç</span><span data-d="en">Choose the look</span></h2>
       <p data-d="tr">Hazır bir temayla başla. Göstergeleri sürükle, köşesinden büyüt, rengini değiştir. Beğendiğin düzeni kendi teman olarak sakla.</p>
       <p data-d="en">Start from a ready theme. Drag the gauges, resize them from the corner, change their colour. Save a layout you like as your own theme.</p>
@@ -162,8 +170,8 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
           <p data-d="tr">Programı ilk açtığında bir lisans penceresi gelir. “Lisans iste”ye basınca e-posta taslağı hazır açılır, gönderdiğinde anahtarın sana e-postayla gelir.</p>
           <p data-d="en">A licence window appears the first time you open the program. Its request button opens a ready-made email; once you send it, your key comes back by email.</p></details>
         <details><summary><span data-d="tr">Harita şart mı?</span><span data-d="en">Do I need a map?</span></summary>
-          <p data-d="tr">Değil. Haritasız koşuda da rota, grafikler ve bütün sayılar çalışır. Kendi haritanı eklemek için resmin yanında birkaç noktanın koordinatını içeren küçük bir dosya gerekir.</p>
-          <p data-d="en">No. The route, charts and all numbers work without one. To add your own map you need the image plus a small file with the coordinates of a few points on it.</p></details>
+          <p data-d="tr">Değil. Haritasız koşuda da rota, grafikler ve bütün sayılar çalışır. Kendi haritanı eklemek için KMZ dosyasını bırakman yeterli; Livelox ve OCAD bu biçimde verir.</p>
+          <p data-d="en">No. The route, charts and all numbers work without one. To add your own map, just drop in its KMZ file; Livelox and OCAD can export one.</p></details>
         <details><summary><span data-d="tr">Hangi bilgisayarda çalışır?</span><span data-d="en">What does it run on?</span></summary>
           <p data-d="tr">64 bit Windows 10 ve üstünde. Arayüzü Türkçe ve İngilizce.</p>
           <p data-d="en">64-bit Windows 10 or later. The interface is in Turkish and English.</p></details>
@@ -197,21 +205,22 @@ $("[data-sec]").forEach((b) => b.addEventListener("click", () => { dil = b.datas
 $("[data-tema]").forEach((b) => b.addEventListener("click", () => { tema = b.dataset.tema; goster(); }));
 function cizgi() {
   const kok = document.querySelector(".kapak").getBoundingClientRect(), al = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { l: r.left - kok.left, r: r.right - kok.left, t: r.top - kok.top, b: r.bottom - kok.top }; };
-  const v = al(".sahne"), h = al(".hedef"), y = al("h1"), d = al(".dugmeler"), son = al("[data-tema=grafik]"), not = al(".not"), sag = kok.width;
-  const r = (h.r - h.l) / 2, hx = h.l + r, hy = h.t + r, n = (a) => a.map((q) => q.toFixed(1)).join(" ");
-  const genis = v.l >= 74, b = genis ? 27 : 15;  // kenarda yer varsa başlığın solunda, yoksa durum yazısının sağında başlar
-  const x = genis ? v.l / 2 : v.r - b, sy = genis ? (y.t + y.b) / 2 : (d.t + d.b) / 2;
-  // üçgenin bir köşesi, kuralına uygun olarak gidilen yöne bakar
-  const bitis = genis ? [v.l + 60, v.t + (v.b - v.t) * .42] : [v.r - 60, v.t + 40];
-  const k1 = genis ? [x + 4, v.t + 40] : [x, v.t], a = Math.atan2(k1[1] - sy, k1[0] - x), kose = (i) => [x + b * Math.cos(a + i * 2.0944), sy + b * Math.sin(a + i * 2.0944)];
-  let p = `M${n(kose(0))} C${n(k1)} ${n([bitis[0] - (genis ? 50 : -20), bitis[1] - 30])} ${n(bitis)}`;
-  const ara = not.t < son.b && not.l - son.r > 60, alt = Math.max(son.b, not.b);
-  if (ara) {  // tema düğmeleriyle notun arasından iner
+  const v = al(".sahne"), i = al(".ilk"), h = al(".parkur .hedef"), y = al("h1"), son = al("[data-tema=grafik]"), not = al(".not");
+  const r = (h.r - h.l) / 2, hx = h.l + r, hy = h.t + r, ix = (i.l + i.r) / 2, iy = (i.t + i.b) / 2, n = (a) => a.map((q) => q.toFixed(1)).join(" ");
+  const tek = matchMedia("(max-width:820px)").matches, kenar = v.l >= 74, ara = (y.b + v.t) / 2 + 4, pay = v.r + (kok.width - v.r) / 2;
+  // start: kenarda yer varsa başlığın solunda, dar pencerede başlığın altında, telefonda başlığın sağında
+  const b = kenar ? 27 : 16, x = tek ? v.r - b : kenar ? v.l / 2 : v.l + b, sy = tek ? y.b - 24 : kenar ? (y.t + y.b) / 2 : ara;
+  const k1 = tek ? [pay, sy + 60] : kenar ? [x + 8, ara - 8] : [x + 60, ara];
+  const a = Math.atan2(k1[1] - sy, k1[0] - x), kose = (j) => [x + b * Math.cos(a + j * 2.0944), sy + b * Math.sin(a + j * 2.0944)];  // bir köşesi gidilen yöne bakar
+  let p = `M${n(kose(0))} `;
+  if (tek) p += `C${n([pay, sy + 45])} ${n([pay, sy + 45])} ${n([pay, sy + 75])} L${n([pay, i.t - 40])} C${n([pay, i.t - 15])} ${n([ix, i.t - 25])} ${n([ix, iy])}`;
+  else p += (kenar ? `C${n(k1)} ${n([v.l - 20, ara])} ${n([v.l + 90, ara])}` : "") + ` L${n([i.l - 130, ara])} C${n([i.l - 60, ara])} ${n([i.l - 35, iy + 12])} ${n([ix, iy])}`;
+  const iki = not.t < son.b && not.l - son.r > 60, alt = Math.max(son.b, not.b);
+  if (iki) {  // videonun arkasından geçip tema düğmeleriyle notun arasından iner
     const cx = (son.r + not.l) / 2;
-    p += ` S${n([cx, v.b - 120])} ${n([cx, v.b])} C${n([cx, alt + 95])} ${n([hx + r + 190, hy - r - 78])}`;
-  } else {  // dar ekranda sağ kenar boşluğundan iner
-    const cx = sag - (sag - v.r) / 2;
-    p += ` L${n([v.r - 60, v.b - 110])} C${n([v.r - 40, v.b - 70])} ${n([cx, v.b - 70])} ${n([cx, v.b - 10])} L${n([cx, alt - 6])} C${n([cx, alt + 46])} ${n([hx + r + 90, hy - r - 40])}`;
+    p += ` C${n([ix + 20, iy + 60])} ${n([ix + 20, v.t])} ${n([ix, v.t + 60])} C${n([ix - 40, v.t + 200])} ${n([cx, v.b - 120])} ${n([cx, v.b])} C${n([cx, alt + 95])} ${n([hx + r + 190, hy - r - 78])}`;
+  } else {  // telefonda videonun arkasından sağ kenar boşluğuna çıkar
+    p += ` C${n([ix, iy + 50])} ${n([ix - 40, v.t])} ${n([v.r - 60, v.t + 40])} L${n([v.r - 60, v.b - 110])} C${n([v.r - 40, v.b - 70])} ${n([pay, v.b - 70])} ${n([pay, v.b - 10])} L${n([pay, alt - 6])} C${n([pay, alt + 46])} ${n([hx + r + 90, hy - r - 40])}`;
   }
   document.querySelector("#rota .yol").setAttribute("d", `${p} ${n([hx + r * .64, hy - r * .77])}`);
   document.querySelector("#rota .start").setAttribute("d", `M${n(kose(0))} L${n(kose(1))} L${n(kose(2))} Z`);
