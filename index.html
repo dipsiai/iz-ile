@@ -14,7 +14,7 @@
 <style>
 :root { --murekkep:#1b2025; --soluk:#58616b; --mor:#a3209f; --turuncu:#ff7a28; --koyu-turuncu:#b84a06; --acik:#ffdd8c; --cizgi:#e4ddd3; --ic:min(1120px, calc(100vw - 40px)); }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; overflow-x:clip; }
 body { margin:0; background:#fff; color:var(--murekkep); font:400 17px/1.6 Barlow, system-ui, sans-serif; }
 html:not([lang=en]) [data-d=en], html[lang=en] [data-d=tr] { display:none !important; }
 h1, h2, h3 { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-weight:700; line-height:1.02; margin:0; text-wrap:balance; }
@@ -22,9 +22,13 @@ p { margin:0; } a { color:var(--mor); text-underline-offset:3px; }
 :focus-visible { outline:3px solid var(--mor); outline-offset:3px; border-radius:4px; }
 .ic { width:var(--ic); margin-inline:auto; }
 
-.kapak { position:relative; overflow:hidden; background:linear-gradient(#fff6e2, #fff); }
+.kapak { position:relative; background:linear-gradient(#fff6e2, #fff); }
 .kapak::before { content:""; position:absolute; inset:0; background:url(gorsel/egriler.svg) center/cover; opacity:.24; -webkit-mask:linear-gradient(#000 55%, transparent); mask:linear-gradient(#000 55%, transparent); }
-.kapak > * { position:relative; }
+.kapak > .ic { position:relative; }
+/* start üçgeninden 1. hedefe giden parkur çizgisi; metnin ve videonun arkasından geçer, yerini aşağıdaki cizgi() hesaplar */
+#rota { position:absolute; left:0; top:0; width:100%; overflow:visible; pointer-events:none; fill:none; stroke:var(--mor); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
+#rota .yol { stroke-dasharray:1; animation:ciz 2.6s .5s ease-in-out backwards; }
+@keyframes ciz { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 header { display:flex; align-items:center; gap:12px; padding:18px 0; }
 .ad { display:flex; align-items:center; gap:11px; font:700 27px/1 "Barlow Condensed", sans-serif; color:inherit; text-decoration:none; margin-right:auto; }
 .ad img { width:38px; height:38px; }
@@ -82,11 +86,12 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
   .dosyalar { grid-template-columns:minmax(0, 1fr); gap:22px; }
 }
 @media (max-width:420px) { .olcu { columns:1; } }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } #rota .yol { animation:none; } }
 </style>
 </head>
 <body>
 <div class="kapak">
+  <svg id="rota" aria-hidden="true"><path class="yol" pathLength="1"/><path class="start"/></svg>
   <div class="ic">
     <header>
       <a class="ad" href="./"><img src="gorsel/simge.png" alt="">İz-ile</a>
@@ -185,10 +190,34 @@ function goster() {
   video.src = `gorsel/${tema}-${dil}.mp4`;
   video.setAttribute("aria-label", dil === "en" ? "Sample video with İz-ile gauges" : "İz-ile göstergeleri işlenmiş örnek video");
   video.addEventListener("loadedmetadata", () => { video.currentTime = t; }, { once: true });
+  cizgi();
   if (sakin) video.controls = true; else video.play().catch(() => { video.controls = true; });
 }
 $("[data-sec]").forEach((b) => b.addEventListener("click", () => { dil = b.dataset.sec; sakla(dil); goster(); }));
 $("[data-tema]").forEach((b) => b.addEventListener("click", () => { tema = b.dataset.tema; goster(); }));
+function cizgi() {
+  const kok = document.querySelector(".kapak").getBoundingClientRect(), al = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { l: r.left - kok.left, r: r.right - kok.left, t: r.top - kok.top, b: r.bottom - kok.top }; };
+  const v = al(".sahne"), h = al(".hedef"), y = al("h1"), d = al(".dugmeler"), son = al("[data-tema=grafik]"), not = al(".not"), sag = kok.width;
+  const r = (h.r - h.l) / 2, hx = h.l + r, hy = h.t + r, n = (a) => a.map((q) => q.toFixed(1)).join(" ");
+  const genis = v.l >= 74, b = genis ? 27 : 15;  // kenarda yer varsa başlığın solunda, yoksa durum yazısının sağında başlar
+  const x = genis ? v.l / 2 : v.r - b, sy = genis ? (y.t + y.b) / 2 : (d.t + d.b) / 2;
+  // üçgenin bir köşesi, kuralına uygun olarak gidilen yöne bakar
+  const bitis = genis ? [v.l + 60, v.t + (v.b - v.t) * .42] : [v.r - 60, v.t + 40];
+  const k1 = genis ? [x + 4, v.t + 40] : [x, v.t], a = Math.atan2(k1[1] - sy, k1[0] - x), kose = (i) => [x + b * Math.cos(a + i * 2.0944), sy + b * Math.sin(a + i * 2.0944)];
+  let p = `M${n(kose(0))} C${n(k1)} ${n([bitis[0] - (genis ? 50 : -20), bitis[1] - 30])} ${n(bitis)}`;
+  const ara = not.t < son.b && not.l - son.r > 60, alt = Math.max(son.b, not.b);
+  if (ara) {  // tema düğmeleriyle notun arasından iner
+    const cx = (son.r + not.l) / 2;
+    p += ` S${n([cx, v.b - 120])} ${n([cx, v.b])} C${n([cx, alt + 95])} ${n([hx + r + 190, hy - r - 78])}`;
+  } else {  // dar ekranda sağ kenar boşluğundan iner
+    const cx = sag - (sag - v.r) / 2;
+    p += ` L${n([v.r - 60, v.b - 110])} C${n([v.r - 40, v.b - 70])} ${n([cx, v.b - 70])} ${n([cx, v.b - 10])} L${n([cx, alt - 6])} C${n([cx, alt + 46])} ${n([hx + r + 90, hy - r - 40])}`;
+  }
+  document.querySelector("#rota .yol").setAttribute("d", `${p} ${n([hx + r * .64, hy - r * .77])}`);
+  document.querySelector("#rota .start").setAttribute("d", `M${n(kose(0))} L${n(kose(1))} L${n(kose(2))} Z`);
+}
+new ResizeObserver(cizgi).observe(document.body);
+document.fonts.ready.then(cizgi);
 const istenen = new URLSearchParams(location.search).get("dil") || sakla() || (navigator.language.startsWith("tr") ? "tr" : "en");
 dil = istenen === "en" ? "en" : "tr";
 goster();
@@ -196,7 +225,7 @@ goster();
 fetch("surum.json", { cache: "no-cache" }).then((r) => r.json()).then((s) => {
   if (!s.surum || !String(s.indir).startsWith("https://github.com/dipsiai/iz-ile/")) return;
   const a = document.getElementById("indir");
-  a.href = s.indir; a.hidden = false; document.getElementById("surum").textContent = s.surum; document.getElementById("yakinda").hidden = true;
+  a.href = s.indir; a.hidden = false; document.getElementById("surum").textContent = s.surum; document.getElementById("yakinda").hidden = true; cizgi();
 }).catch(() => {});
 </script>
 </body>
