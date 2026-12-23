@@ -1,5 +1,5 @@
 {
- "surum": "",
- "indir": "",
- "yenilikler": { "tr": [], "en": [] }
+ "surum": "1.0",
+ "indir": "https://github.com/dipsiai/iz-ile/releases/download/v1.0/Iz-ile-Kurulum-1.0.exe",
+ "yenilikler": { "tr": ["İlk sürüm"], "en": ["First release"] }
 }

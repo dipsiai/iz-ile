@@ -42,6 +42,7 @@ h1 { font-size:clamp(46px, 7.4vw, 92px); letter-spacing:-.012em; }
 .dugme { display:inline-block; font-weight:600; text-decoration:none; padding:13px 20px; border-radius:9px; background:var(--murekkep); color:#fff; }
 .dugme:hover { background:#38414b; }
 .durum { font-weight:600; color:var(--koyu-turuncu); }
+.ek { display:block; margin-top:9px; font-size:15px; line-height:1.45; color:var(--soluk); }
 .basla { display:block; font:700 27px/1.1 "Barlow Condensed", sans-serif; }
 .dugmeler .dugme { margin-top:9px; }
 
@@ -112,7 +113,8 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
           <span class="hedef ilk" aria-hidden="true">1</span>
           <div>
           <b class="basla"><span data-d="tr">Buradan başla</span><span data-d="en">Start here</span></b>
-          <a class="dugme" id="indir" hidden><span data-d="tr">Windows için indir</span><span data-d="en">Download for Windows</span> <span id="surum"></span></a>
+          <a class="dugme" id="indir" hidden><span data-d="tr">Windows için indir</span><span data-d="en">Download for Windows</span></a>
+          <span class="ek" id="ek" hidden><span id="surum"></span><span data-d="tr">Windows 10 ve üstü, 135 MB. “Windows kişisel bilgisayarınızı korudu” derse: Ek bilgi, Yine de çalıştır.</span><span data-d="en">Windows 10 or later, 135 MB. If you see “Windows protected your PC”: More info, Run anyway.</span></span>
           <span class="durum" id="yakinda"><span data-d="tr">Windows sürümü yakında burada.</span><span data-d="en">The Windows version will be here soon.</span></span>
           </div>
         </div>
@@ -169,6 +171,9 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
         <details><summary><span data-d="tr">Lisans nasıl alınır?</span><span data-d="en">How do I get a licence?</span></summary>
           <p data-d="tr">Programı ilk açtığında bir lisans penceresi gelir. “Lisans iste”ye basınca e-posta taslağı hazır açılır, gönderdiğinde anahtarın sana e-postayla gelir.</p>
           <p data-d="en">A licence window appears the first time you open the program. Its request button opens a ready-made email; once you send it, your key comes back by email.</p></details>
+        <details><summary><span data-d="tr">Windows neden uyarıyor?</span><span data-d="en">Why does Windows warn me?</span></summary>
+          <p data-d="tr">Kurulum dosyasında ücretli yayıncı imzası yok, Windows da yeni ve imzasız dosyalarda bu uyarıyı gösteriyor. Dosyayı yalnız bu siteden indir.</p>
+          <p data-d="en">The installer has no paid publisher signature, and Windows shows this warning for new, unsigned files. Only download it from this site.</p></details>
         <details><summary><span data-d="tr">Harita şart mı?</span><span data-d="en">Do I need a map?</span></summary>
           <p data-d="tr">Değil. Haritasız koşuda da rota, grafikler ve bütün sayılar çalışır. Kendi haritanı eklemek için KMZ dosyasını bırakman yeterli; Livelox ve OCAD bu biçimde verir.</p>
           <p data-d="en">No. The route, charts and all numbers work without one. To add your own map, just drop in its KMZ file; Livelox and OCAD can export one.</p></details>
@@ -234,7 +239,7 @@ goster();
 fetch("surum.json", { cache: "no-cache" }).then((r) => r.json()).then((s) => {
   if (!s.surum || !String(s.indir).startsWith("https://github.com/dipsiai/iz-ile/")) return;
   const a = document.getElementById("indir");
-  a.href = s.indir; a.hidden = false; document.getElementById("surum").textContent = s.surum; document.getElementById("yakinda").hidden = true; cizgi();
+  a.href = s.indir; a.hidden = false; document.getElementById("ek").hidden = false; document.getElementById("surum").textContent = `İz-ile ${s.surum} · `; document.getElementById("yakinda").hidden = true; cizgi();
 }).catch(() => {});
 </script>
 </body>
