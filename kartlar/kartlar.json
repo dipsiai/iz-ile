@@ -1,0 +1,184 @@
+{
+ "sosyal": [
+  {
+   "ad": "YouTube",
+   "adres": "https://www.youtube.com/@Dipsi9Studio"
+  },
+  {
+   "ad": "Instagram",
+   "adres": "https://www.instagram.com/dipsi9studio"
+  },
+  {
+   "ad": "TikTok",
+   "adres": "https://www.tiktok.com/@dipsi9studio"
+  },
+  {
+   "ad": "X",
+   "adres": "https://x.com/dipsi9studio"
+  }
+ ],
+ "baslik": "Oyunlarımız",
+ "kartlar": [
+  {
+   "baslik": "Duyuru",
+   "ad": "Örnek Kupa (deneme)",
+   "yazi": "Bu bir denemedir. Yarışın kısa tanıtımı burada yazar.",
+   "resim": "ornek-kulup.jpg",
+   "adres": "https://dipsiai.github.io/",
+   "bitis": "2026-12-26",
+   "magaza": [
+    {
+     "ad": "Kayıt ve bilgi",
+     "alt": "",
+     "adres": "https://dipsiai.github.io/"
+    }
+   ],
+   "en": {
+    "baslik": "News",
+    "ad": "Sample Cup (test)",
+    "yazi": "This is a test. A short text about the race goes here.",
+    "magaza": [
+     {
+      "ad": "Sign up & info",
+      "alt": "",
+      "adres": "https://dipsiai.github.io/"
+     }
+    ]
+   }
+  },
+  {
+   "baslik": "Reklam",
+   "ad": "Örnek Pusula (deneme)",
+   "yazi": "Bu bir denemedir. Ürünün kısa tanıtımı burada yazar.",
+   "resim": "ornek-reklam.jpg",
+   "adres": "https://dipsiai.github.io/",
+   "bitis": "2026-12-26",
+   "magaza": [
+    {
+     "ad": "Siteye git",
+     "alt": "",
+     "adres": "https://dipsiai.github.io/"
+    }
+   ],
+   "en": {
+    "baslik": "Ad",
+    "ad": "Sample Compass (test)",
+    "yazi": "This is a test. A short text about the product goes here.",
+    "magaza": [
+     {
+      "ad": "Visit website",
+      "alt": "",
+      "adres": "https://dipsiai.github.io/"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Gulp & Grow",
+   "yazi": "Minik bir larva olarak başla, yiyerek büyü, gölden denize ulaş.",
+   "resim": "gulpgrow.jpg",
+   "adres": "https://play.google.com/store/apps/details?id=com.dipsi9.gulpandgrow",
+   "magaza": [
+    {
+     "ad": "Google Play",
+     "adres": "https://play.google.com/store/apps/details?id=com.dipsi9.gulpandgrow"
+    },
+    {
+     "ad": "App Store",
+     "adres": ""
+    }
+   ],
+   "en": {
+    "yazi": "Start as a tiny larva, eat, grow and reach the sea."
+   }
+  },
+  {
+   "ad": "Sudoku Kafadarları",
+   "yazi": "1000 sudoku, 5 zorluk ve yanında kafadarların.",
+   "resim": "sudoku.jpg",
+   "adres": "https://play.google.com/store/apps/details?id=com.dipsi9.sudoku",
+   "magaza": [
+    {
+     "ad": "Google Play",
+     "adres": "https://play.google.com/store/apps/details?id=com.dipsi9.sudoku"
+    },
+    {
+     "ad": "App Store",
+     "adres": ""
+    }
+   ],
+   "en": {
+    "ad": "Sudoku Buddies",
+    "yazi": "1000 puzzles, 5 difficulty levels and a team of buddies."
+   }
+  },
+  {
+   "ad": "Swing & Stack",
+   "yazi": "Sallanan katları bırak, düzgünce diz, kuleni göğe yükselt.",
+   "resim": "swingstack.jpg",
+   "adres": "https://www.youtube.com/@Dipsi9Studio",
+   "magaza": [
+    {
+     "ad": "Google Play",
+     "adres": ""
+    },
+    {
+     "ad": "App Store",
+     "adres": ""
+    }
+   ],
+   "en": {
+    "yazi": "Drop the swinging floors, stack them neatly, reach the sky."
+   }
+  },
+  {
+   "ad": "Mitten Wars: Fort",
+   "yazi": "Kalk, nişan al, fırlat, eğil! Kardan kalenden savaş.",
+   "resim": "mittenfort.jpg",
+   "adres": "https://www.youtube.com/@Dipsi9Studio",
+   "magaza": [
+    {
+     "ad": "Google Play",
+     "adres": ""
+    }
+   ],
+   "en": {
+    "yazi": "Pop up, aim, throw, duck! Fight from your snow fort."
+   }
+  },
+  {
+   "ad": "Mitten Wars: Arena",
+   "yazi": "Dört oyuncu, iki dakika, karlı bir park.",
+   "resim": "mittenarena.jpg",
+   "adres": "https://www.youtube.com/@Dipsi9Studio",
+   "magaza": [
+    {
+     "ad": "Google Play",
+     "adres": ""
+    }
+   ],
+   "en": {
+    "yazi": "Four players, two minutes, one snowy park."
+   }
+  },
+  {
+   "ad": "Mitten Wars: Waves",
+   "yazi": "Üç kişilik takımını yönet, dalga dalga gelenlere dayan.",
+   "resim": "mittenwaves.jpg",
+   "adres": "https://www.youtube.com/@Dipsi9Studio",
+   "magaza": [
+    {
+     "ad": "Google Play",
+     "adres": ""
+    }
+   ],
+   "en": {
+    "yazi": "Lead a team of three and hold out wave after wave."
+   }
+  }
+ ],
+ "kahve": null,
+ "en": {
+  "baslik": "Our games"
+ }
+}
