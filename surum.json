@@ -1,5 +1,5 @@
 {
- "surum": "1.0",
- "indir": "https://github.com/dipsiai/iz-ile/releases/download/v1.0/Iz-ile-Kurulum-1.0.exe",
- "yenilikler": { "tr": ["İlk sürüm"], "en": ["First release"] }
+ "surum": "1.0.1",
+ "indir": "https://github.com/dipsiai/iz-ile/releases/download/v1.0.1/Iz-ile-Kurulum-1.0.1.exe",
+ "yenilikler": { "tr": ["Kaldırınca geçici dosya kalmıyor"], "en": ["Uninstalling leaves no temporary files behind"] }
 }
