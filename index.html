@@ -32,6 +32,7 @@ p { margin:0; } a { color:var(--mor); text-underline-offset:3px; }
 header { display:flex; align-items:center; gap:12px; padding:18px 0; }
 .ad { display:flex; align-items:center; gap:11px; font:700 27px/1 "Barlow Condensed", sans-serif; color:inherit; text-decoration:none; margin-right:auto; }
 .ad img { width:38px; height:38px; }
+.kilavuz { font-weight:600; color:inherit; margin-right:10px; }
 .dil { display:flex; border:1.5px solid var(--murekkep); border-radius:8px; overflow:hidden; background:#fff; }
 .dil button { font:600 14px/1 Barlow, sans-serif; border:0; background:none; color:inherit; padding:10px 12px; cursor:pointer; }
 .dil button[aria-pressed=true] { background:var(--murekkep); color:#fff; }
@@ -100,6 +101,7 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
   <div class="ic">
     <header>
       <a class="ad" href="./"><img src="gorsel/simge.png" alt="">İz-ile</a>
+      <a class="kilavuz" href="kilavuz.html"><span data-d="tr">Kılavuz</span><span data-d="en">User guide</span></a>
       <div class="dil" role="group" aria-label="Dil / Language">
         <button type="button" data-sec="tr" aria-pressed="true" aria-label="Türkçe">TR</button><button type="button" data-sec="en" aria-pressed="false" aria-label="English">EN</button>
       </div>
@@ -140,7 +142,7 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
       <div class="dosyalar">
         <div><h3>Video</h3><p data-d="tr">Telefon ya da aksiyon kamerası. Yatay da olur, dikey de.</p><p data-d="en">Phone or action camera, landscape or portrait.</p></div>
         <div><h3><span data-d="tr">GPX ya da FIT</span><span data-d="en">GPX or FIT</span></h3><p data-d="tr">Saatinin ya da koşu uygulamanın verdiği kayıt.</p><p data-d="en">The recording from your watch or running app.</p></div>
-        <div><h3><span data-d="tr">Harita (isteğe bağlı)</span><span data-d="en">Map (optional)</span></h3><p data-d="tr">Livelox ya da OCAD'den aldığın KMZ. Yoksa rotan düz zemine çizilir.</p><p data-d="en">A KMZ from Livelox or OCAD. Without one, your route is drawn on a plain background.</p></div>
+        <div><h3><span data-d="tr">Harita (isteğe bağlı)</span><span data-d="en">Map (optional)</span></h3><p data-d="tr">KMZ, PNG ya da kâğıt haritanın fotoğrafı. Yoksa rotan düz zemine çizilir.</p><p data-d="en">A KMZ, a PNG or a photo of a paper map. Without one, your route is drawn on a plain background.</p></div>
       </div>
     </li>
     <li>
@@ -162,8 +164,8 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
     <div class="ic">
       <div>
         <h2><span data-d="tr">Videoda neler görünür</span><span data-d="en">What you can show</span></h2>
-        <ul class="olcu" data-d="tr"><li>Nabız</li><li>Hız</li><li>Pace</li><li>Mesafe</li><li>Yükseklik</li><li>Eğim</li><li>Süre ve saat</li><li>Hedefler arası süre</li><li>Eğim grafiği</li><li>Pace sütunları</li><li>Nabız bölgesi</li><li>Dönen harita</li><li>Yol takibi</li><li>Bütün rota</li></ul>
-        <ul class="olcu" data-d="en"><li>Heart rate</li><li>Speed</li><li>Pace</li><li>Distance</li><li>Elevation</li><li>Gradient</li><li>Time and clock</li><li>Leg splits</li><li>Elevation chart</li><li>Pace bars</li><li>Heart rate zone</li><li>Rotating map</li><li>Route follow</li><li>Whole route</li></ul>
+        <ul class="olcu" data-d="tr"><li>Nabız</li><li>Hız</li><li>Pace</li><li>Mesafe</li><li>Yükseklik</li><li>Eğim</li><li>Süre ve saat</li><li>Hedefler arası süre</li><li>Eğim grafiği</li><li>Pace sütunları</li><li>Nabız bölgesi</li><li>Dönen harita</li><li>Yol takibi</li><li>Bütün rota</li><li>Hedefli rota</li><li>Hedef radarı</li></ul>
+        <ul class="olcu" data-d="en"><li>Heart rate</li><li>Speed</li><li>Pace</li><li>Distance</li><li>Elevation</li><li>Gradient</li><li>Time and clock</li><li>Leg splits</li><li>Elevation chart</li><li>Pace bars</li><li>Heart rate zone</li><li>Rotating map</li><li>Route follow</li><li>Whole route</li><li>Route with controls</li><li>Control radar</li></ul>
       </div>
       <div>
         <h2><span data-d="tr">Sık sorulanlar</span><span data-d="en">Questions</span></h2>
@@ -177,8 +179,8 @@ footer .ic { display:flex; flex-wrap:wrap; gap:8px 26px; } footer span:first-chi
           <p data-d="tr">Kurulum dosyasında ücretli yayıncı imzası yok, Windows da yeni ve imzasız dosyalarda bu uyarıyı gösteriyor. Dosyayı yalnız bu siteden indir.</p>
           <p data-d="en">The installer has no paid publisher signature, and Windows shows this warning for new, unsigned files. Only download it from this site.</p></details>
         <details><summary><span data-d="tr">Harita şart mı?</span><span data-d="en">Do I need a map?</span></summary>
-          <p data-d="tr">Değil. Haritasız koşuda da rota, grafikler ve bütün sayılar çalışır. Kendi haritanı eklemek için KMZ dosyasını bırakman yeterli; Livelox ve OCAD bu biçimde verir.</p>
-          <p data-d="en">No. The route, charts and all numbers work without one. To add your own map, just drop in its KMZ file; Livelox and OCAD can export one.</p></details>
+          <p data-d="tr">Değil. Haritasız koşuda da rota, grafikler ve bütün sayılar çalışır. KMZ haritan kendiliğinden oturur, PNG ya da fotoğrafı rotanın üstüne iki iğneyle yerleştirirsin.</p>
+          <p data-d="en">No. The route, charts and all numbers work without one. A KMZ map fits by itself; you place a PNG or a photo on your route with two pins.</p></details>
         <details><summary><span data-d="tr">Hangi bilgisayarda çalışır?</span><span data-d="en">What does it run on?</span></summary>
           <p data-d="tr">64 bit Windows 10 ve üstünde. Arayüzü Türkçe ve İngilizce.</p>
           <p data-d="en">64-bit Windows 10 or later. The interface is in Turkish and English.</p></details>
