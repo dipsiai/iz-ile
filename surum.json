@@ -1,5 +1,5 @@
 {
- "surum": "1.0.1",
- "indir": "https://github.com/dipsiai/iz-ile/releases/download/v1.0.1/Iz-ile-Kurulum-1.0.1.exe",
- "yenilikler": { "tr": ["Kaldırınca geçici dosya kalmıyor"], "en": ["Uninstalling leaves no temporary files behind"] }
+ "surum": "1.1",
+ "indir": "https://github.com/dipsiai/iz-ile/releases/download/v1.1/Iz-ile-Kurulum-1.1.exe",
+ "yenilikler": { "tr": ["PNG haritayı rotana yerleştir", "Hedefleri işaretle", "Hedef radarı ve yeni göstergeler"], "en": ["Place a PNG map on your route", "Mark the controls", "Control radar and new gauges"] }
 }
