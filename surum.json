@@ -1,5 +1,5 @@
 {
- "surum": "1.1",
- "indir": "https://github.com/dipsiai/iz-ile/releases/download/v1.1/Iz-ile-Kurulum-1.1.exe",
- "yenilikler": { "tr": ["PNG haritayı rotana yerleştir", "Hedefleri işaretle", "Hedef radarı ve yeni göstergeler"], "en": ["Place a PNG map on your route", "Mark the controls", "Control radar and new gauges"] }
+ "surum": "1.1.1",
+ "indir": "https://github.com/dipsiai/iz-ile/releases/download/v1.1.1/Iz-ile-Kurulum-1.1.1.exe",
+ "yenilikler": { "tr": ["Saatindeki koşu süresiyle eşleme", "Molalar süreden düşüyor", "Daha sade Hazırlık listesi"], "en": ["Sync using the run time on your watch", "Pauses no longer counted in the time", "A simpler Get ready list"] }
 }
